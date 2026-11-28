@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcio Freire · Back-end</title>
+  <meta name="description" content="Marcio Freire, desenvolvedor back-end (Java, Spring Boot, Python). APIs, bancos de dados, IA e o estágio na Granorte: leitura de placas, do vídeo ao evento.">
+  <link rel="canonical" href="https://marciowsz.github.io/">
+  <meta property="og:url" content="https://marciowsz.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Marcio Freire · Desenvolvedor back-end">
+  <meta property="og:description" content="Java, Spring Boot e Python. APIs, bancos de dados, IA e um estágio em visão computacional na Granorte.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f100d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8590c'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    // aplica o tema antes de pintar a página (evita flash)
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('tema'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="brand" href="#topo" aria-label="Início">
+      <span class="brand-mark">{}</span>
+      <span class="brand-name">marcio<span class="dim">.freire</span></span>
+    </a>
+    <nav class="routes" aria-label="Seções">
+      <a href="#granorte"><span class="m">GET</span>/estagio</a>
+      <a href="#projetos"><span class="m">GET</span>/projetos</a>
+      <a href="#stack"><span class="m">GET</span>/stack</a>
+      <a href="#certificados"><span class="m">GET</span>/certificados</a>
+      <a href="#contato"><span class="m post">POST</span>/contato</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="topo">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="pulse"></span> disponível para vagas de back-end</p>
+        <h1 class="hero-title">
+          <span class="line reveal">Marcio Freire</span>
+          <span class="line reveal">escrevo o lado</span>
+          <span class="line reveal">que <em>ninguém vê</em><span class="caret" aria-hidden="true"></span></span>
+        </h1>
+        <p class="hero-lede reveal">
+          Desenvolvedor back-end em formação, com foco em Java e Spring Boot. APIs REST, bancos relacionais e NoSQL, testes, CI/CD e integração com IA.
+          No estágio na <strong>Granorte</strong>, transformo vídeo de portaria em <strong>eventos confiáveis</strong>:
+          a placa, a confiança e uma decisão (aceita sozinha ou vai para conferência).
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn primary" href="#granorte">Ver o estudo de caso <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="https://github.com/marciowsz" target="_blank" rel="noopener">github.com/marciowsz</a>
+        </div>
+      </div>
+
+      <figure class="terminal reveal" aria-label="Exemplo de requisição e resposta da API">
+        <div class="term-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="term-title">~/marcio — zsh</span>
+        </div>
+        <pre class="term-body"><code id="termCode"></code></pre>
+      </figure>
+
+      <dl class="hero-stats reveal">
+        <div><dt>mAP@50 do detector</dt><dd><span class="count" data-to="99.5" data-dec="1">0</span>%</dd></div>
+        <div><dt>leituras corretas no carro</dt><dd><span class="count" data-to="223">0</span>/223</dd></div>
+        <div><dt>"auto" errados na demonstração</dt><dd><span class="count" data-to="0">0</span></dd></div>
+        <div><dt>certificados + badges Coursera</dt><dd><span class="count" data-to="11">0</span></dd></div>
+      </dl>
+    </section>
+
+    <!-- ============ GRANORTE ============ -->
+    <section class="section case" id="granorte">
+      <header class="sec-head">
+        <p class="route reveal"><span class="m">GET</span> /estagio/granorte <span class="ok">200 OK</span></p>
+        <h2 class="reveal">Do vídeo ao evento.</h2>
+        <p class="sec-lede reveal">
+          Estágio pela <strong>Oxygeni / CEUMA</strong> em um projeto para a <strong>Granorte</strong>, desde setembro de 2026.
+          Uma das entregas foi uma POC de três semanas (12 a 30/10/2026) para recriar, de forma reproduzível, o modelo que detecta e lê
+          placas de caminhões na portaria. A métrica principal era uma só: <em>acerto exato da placa</em>.
+        </p>
+      </header>
+
+      <div class="case-meta reveal">
+        <div><span class="k">papel</span><span class="v">Estagiário · trabalho em dupla</span></div>
+        <div><span class="k">período</span><span class="v">set/2026 → atual</span></div>
+        <div><span class="k">ambiente</span><span class="v">Google Colab (GPU T4) · Python</span></div>
+        <div><span class="k">stack</span><span class="v">YOLOv8 · fast-plate-ocr · open-image-models · Roboflow · PyTorch</span></div>
+      </div>
+
+      <!-- em campo: vídeos reais -->
+      <div class="field" id="campo">
+        <div class="field-pin">
+          <div class="field-head">
+            <p class="field-k">em campo · vídeos reais do pipeline</p>
+            <h3 class="field-title">Funcionando<br>de verdade.</h3>
+            <p class="field-sub">Saídas do detector + OCR. A caixa verde é a placa encontrada; o texto acima é a leitura e a confiança.</p>
+            <p class="field-hint" aria-hidden="true">role para o lado <span>→</span></p>
+          </div>
+          <div class="field-track">
+            <figure class="clip wide" data-media="placa-garagem">
+              <div class="clip-media">
+                <video muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" preload="none" poster="assets/media/placa-garagem.jpg"><source src="assets/media/placa-garagem.mp4" type="video/mp4"></video>
+                <span class="clip-tag live">● leitura</span>
+                <span class="clip-plate">OJI1239 <b>1,00</b></span>
+              </div>
+              <figcaption><b>Garagem.</b> O YOLO treinado não achava esta placa. Com o detector pronto, ela foi lida em 223 de 223 leituras.</figcaption>
+            </figure>
+            <figure class="clip tall" data-media="placa-moto">
+              <div class="clip-media">
+                <video muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" preload="none" poster="assets/media/placa-moto.jpg"><source src="assets/media/placa-moto.mp4" type="video/mp4"></video>
+                <span class="clip-plate">UJV4A14 <b>1,00</b></span>
+              </div>
+              <figcaption><b>Moto.</b> Placa menor e em duas linhas, lida sozinha: 33 de 34 leituras, status <code>auto</code>.</figcaption>
+            </figure>
+            <figure class="clip tall" data-media="placa-fiesta">
+              <div class="clip-media">
+                <video muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" preload="none" poster="assets/media/placa-fiesta.jpg?v=13"><source src="assets/media/placa-fiesta.mp4?v=13" type="video/mp4"></video>
+                <span class="clip-tag">critério ajustado</span>
+                <span class="clip-plate">OIX3C12 <b>1,00</b></span>
+              </div>
+              <figcaption><b>Fiesta.</b> Na primeira versão, o Renault parado ao fundo venceu a votação e o resultado foi para conferência. Passei a segurar a leitura da maior placa: OIX3C12, status <code>auto</code>.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- pipeline interativo -->
+      <div class="pipeline reveal" id="pipeline">
+        <div class="pipe-rail" role="tablist" aria-label="Etapas do pipeline">
+          <span class="pipe-progress" aria-hidden="true"></span>
+        </div>
+        <div class="pipe-panel" aria-live="polite">
+          <div class="pipe-text">
+            <p class="pipe-step" id="pipeStep"></p>
+            <h3 id="pipeTitle"></h3>
+            <p id="pipeDesc"></p>
+            <p class="pipe-tech" id="pipeTech"></p>
+          </div>
+          <pre class="pipe-out"><code id="pipeOut"></code></pre>
+        </div>
+        <div class="pipe-controls">
+          <button type="button" class="chip" id="pipePlay" aria-pressed="true">⏸ pausar</button>
+          <span class="hint">clique em uma etapa para ver a saída</span>
+        </div>
+      </div>
+
+      <!-- métricas -->
+      <div class="metrics">
+        <article class="metric reveal">
+          <p class="metric-k">Detecção · YOLOv8s · conjunto de teste</p>
+          <div class="bars">
+            <div class="bar" style="--v:98.8"><span>Precisão</span><b>98,8%</b></div>
+            <div class="bar" style="--v:100"><span>Recall</span><b>100%</b></div>
+            <div class="bar" style="--v:99.5"><span>mAP@50</span><b>99,5%</b></div>
+            <div class="bar" style="--v:83.6"><span>mAP@50-95</span><b>83,6%</b></div>
+          </div>
+          <p class="metric-foot">464 fotos · 940 anotações · 4 classes · 50 épocas, imagem 640, batch 16</p>
+        </article>
+        <article class="metric reveal">
+          <p class="metric-k">Passagem do caminhão · fim de passagem</p>
+          <div class="split">
+            <div class="split-col bad">
+              <span class="split-h">2 s</span>
+              <div class="split-bars"><i style="--w:5"></i><i style="--w:95"></i></div>
+              <span class="split-f">virava 2 passagens (31 + 560 leituras)</span>
+            </div>
+            <div class="split-col good">
+              <span class="split-h">8 s</span>
+              <div class="split-bars"><i style="--w:100"></i></div>
+              <span class="split-f">1 passagem, 591 leituras</span>
+            </div>
+          </div>
+          <p class="metric-foot">Um caminhão longo some da câmera por alguns segundos. Com janela curta, um veículo virava dois eventos.</p>
+        </article>
+        <article class="metric reveal">
+          <p class="metric-k">Demonstração ponta a ponta</p>
+          <p class="big"><span class="count" data-to="2">0</span><small>/2</small></p>
+          <p class="metric-sub">placas certas · <b>0</b> aceitas errado</p>
+          <p class="metric-foot">Carro: aceito como <code>auto</code>. Caminhão: certo, mas enviado para <code>conferencia</code> porque a leitura oscilava entre quadros. São 2 vídeos: é demonstração, não taxa de acerto.</p>
+        </article>
+      </div>
+
+      <!-- decisões -->
+      <div class="adr">
+        <div class="adr-head reveal">
+          <h3>Registro de decisões</h3>
+          <p>Toda decisão técnica do projeto ficou escrita com o <em>porquê</em>, como em um ADR. Algumas delas:</p>
+        </div>
+        <ol class="adr-list" id="adrList"></ol>
+      </div>
+
+      <!-- contrato -->
+      <div class="contract">
+        <div class="contract-copy reveal">
+          <h3>O contrato é o produto</h3>
+          <p>
+            Para o back-end, o modelo de visão é só um produtor de eventos. O que importa é que cada passagem
+            saia num formato estável e com uma decisão explícita. A regra de negócio fica fora do modelo:
+            confiança abaixo de 70% ou menos de 7 caracteres <strong>nunca</strong> é aceita sozinha.
+          </p>
+          <ul class="ticks">
+            <li>Teste dividido por veículo, nunca por quadro (evita vazamento)</li>
+            <li>Seed fixa e versões de biblioteca travadas</li>
+            <li>Chaves só via Secrets / variável de ambiente, nunca no Git</li>
+            <li>Uma variável por experimento, resultados sempre em tabela</li>
+          </ul>
+          <a class="contract-link" href="https://github.com/marciowsz/portaria-api" target="_blank" rel="noopener">
+            <span>O outro lado deste evento virou projeto</span>
+            <b>portaria-api · Java + Spring Boot ↗</b>
+          </a>
+        </div>
+        <pre class="json reveal" aria-label="Exemplo de evento"><code><span class="c">// evento emitido ao fim de cada passagem (placa fictícia)</span>
+{
+  <span class="k">"placa"</span>: <span class="s">"ABC1D23"</span>,
+  <span class="k">"confianca"</span>: <span class="n">0.91</span>,
+  <span class="k">"horario"</span>: <span class="s">"2026-10-27T08:14:03-03:00"</span>,
+  <span class="k">"caminho_frame"</span>: <span class="s">"frames/p0042_q213.jpg"</span>,
+  <span class="k">"caminho_recorte"</span>: <span class="s">"recortes/p0042_q213.jpg"</span>,
+  <span class="k">"status"</span>: <span class="s">"auto"</span>,        <span class="c">// ou "conferencia"</span>
+  <span class="k">"basculante"</span>: <span class="b">null</span>     <span class="c">// opcional</span>
+}</code></pre>
+      </div>
+
+      <!-- frente 2 -->
+      <div class="side-quest reveal">
+        <div class="sq-tag">frente 2 · em andamento</div>
+        <h3>Entrada basculante: a caçamba está limpa?</h3>
+        <p>
+          Depois das placas, comecei a detectar sujeira em caçambas. Um segmentador recorta o contorno da caçamba e
+          um classificador (embeddings DINOv2 + regressão logística) julga cada região. Também construí uma
+          página de triagem em um único HTML para rotular caminhões com o teclado (L, S, D, N) e exportar CSV.
+        </p>
+        <p class="honest">
+          <b>Estado honesto:</b> o contorno funciona com ressalvas; o veredito limpo/sujo ainda não é confiável
+          (cerca de 10 caminhões rotulados). O próximo passo é rotular mais e treinar de novo.
+        </p>
+        <div class="sq-media">
+          <figure class="sq-video" data-media="basculante-detector">
+            <div class="clip-media">
+              <video muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" preload="none" poster="assets/media/basculante-detector.jpg"><source src="assets/media/basculante-detector.mp4" type="video/mp4"></video>
+              <span class="clip-tag">4× acelerado</span>
+            </div>
+            <figcaption>Entrada basculante: contorno da caçamba e veredito por caminhão.</figcaption>
+          </figure>
+          <figure class="sq-img" data-img="assets/media/basculante-limpo-sujo.jpg">
+            <img src="assets/media/basculante-limpo-sujo.jpg" alt="Grade de caminhões com a caçamba contornada e classificada como limpa ou suja" loading="lazy">
+            <figcaption>Veredito por caminhão (verde: limpa, vermelho: sedimento).</figcaption>
+          </figure>
+          <figure class="sq-img" data-img="assets/media/basculante-segmentacao.jpg">
+            <img src="assets/media/basculante-segmentacao.jpg" alt="Grade com o contorno da caçamba segmentado em nove caminhões" loading="lazy">
+            <figcaption>Segmentação da caçamba em quadros de abril e novembro.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="lessons reveal">
+        <h3>O que aprendi</h3>
+        <div class="lesson-grid">
+          <p><b>Desconfiar do número bonito.</b> O mAP de 99,5% não garantia nada no vídeo da garagem: o detector treinado não achou a placa. Trocar por um detector pronto resolveu.</p>
+          <p><b>Regras explícitas valem mais que confiança alta.</b> Quando o OCR confundia G com 5, a regra de estabilidade mandou para conferência em vez de aceitar uma placa errada.</p>
+          <p><b>Escrever o porquê.</b> Cada escolha registrada com justificativa, alternativa descartada e limitação. Isso torna o trabalho revisável por outra pessoa.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-row">
+        <span>Java</span><i>✦</i><span>REST</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Redis</span><i>✦</i><span>JWT</span><i>✦</i><span>Docker</span><i>✦</i><span>Spring Boot</span><i>✦</i><span>MongoDB</span><i>✦</i><span>CI/CD</span><i>✦</i><span>Node.js</span><i>✦</i><span>Python</span><i>✦</i><span>IA</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="section" id="projetos">
+      <header class="sec-head">
+        <p class="route reveal"><span class="m">GET</span> /projetos?area=backend&amp;sort=relevancia <span class="ok">200 OK</span></p>
+        <h2 class="reveal">Projetos selecionados.</h2>
+        <p class="sec-lede reveal">Escolhidos entre os repositórios do GitHub. Todos com código aberto, e a maioria com CI rodando a cada push.</p>
+      </header>
+      <ul class="endpoints" id="projectList"></ul>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="section" id="stack">
+      <header class="sec-head">
+        <p class="route reveal"><span class="m">GET</span> /stack <span class="ok">200 OK</span></p>
+        <h2 class="reveal">Com o que trabalho.</h2>
+      </header>
+      <div class="stack-grid" id="stackGrid"></div>
+    </section>
+
+    <!-- ============ CERTIFICADOS ============ -->
+    <section class="section" id="certificados">
+      <header class="sec-head">
+        <p class="route reveal"><span class="m">GET</span> /certificados?origem=coursera <span class="ok" id="certStatus">200 OK</span></p>
+        <h2 class="reveal">Certificados.</h2>
+        <p class="sec-lede reveal">3 badges e 8 cursos concluídos no Coursera, todos com verificação pública.</p>
+      </header>
+      <div class="badges" id="badgeList"></div>
+      <ul class="certs" id="certList"></ul>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section contact" id="contato">
+      <p class="route reveal"><span class="m post">POST</span> /contato <span class="ok">201 Created</span></p>
+      <h2 class="contact-title reveal">Vamos conversar<br>sobre <em>back-end</em>?</h2>
+      <div class="contact-links reveal">
+        <a class="btn primary" href="mailto:marciofreire.jr@gmail.com" title="marciofreire.jr@gmail.com">E-mail <span aria-hidden="true">↗</span></a>
+        <a class="btn primary" href="https://www.linkedin.com/in/marcioreisfreire/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn primary" href="https://github.com/marciowsz" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Marcio Freire</span>
+    <span class="dim">back-end · APIs, dados e inteligência artificial</span>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Mídia ampliada">
+    <button class="lb-close" type="button" aria-label="Fechar">✕</button>
+    <div class="lb-stage"></div>
+    <p class="lb-cap"></p>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="data.js?v=13"></script>
+  <script src="main.js?v=13"></script>
+  <script src="anim.js?v=13"></script>
+</body>
+</html>

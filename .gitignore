@@ -1,0 +1,3 @@
+# PDFs originais baixados (as cópias usadas pelo site ficam em assets/certs/)
+/Coursera *.pdf
+.claude/
