@@ -156,9 +156,11 @@ window.PROJETOS = [
     metodo: "POST",
     rota: "/portaria-api",
     nome: "Portaria API: o back-end do leitor de placas",
-    resumo: "O outro lado do meu estágio: recebe o evento que o pipeline de visão emite e decide liberar, negar ou mandar para conferência. Evento idempotente, chave de API para a câmera e JWT para operadores, fila de conferência com trava otimista e auditoria de cada decisão. 45 testes rodando com H2 e PostgreSQL no CI.",
+    resumo: "O outro lado do meu estágio: recebe o evento que o pipeline de visão emite e decide liberar, negar ou mandar para conferência. Evento idempotente, chave de API para a câmera e JWT para operadores, fila de conferência com trava otimista e auditoria de cada decisão. 45 testes rodando com H2 e PostgreSQL no CI. Na demo online, entre com demo / demo12345 (o primeiro acesso pode levar até 2 minutos).",
     stack: ["Java 21", "Spring Boot 4", "Spring Security", "PostgreSQL", "Flyway", "JUnit 5", "Docker", "GitHub Actions"],
     repo: "https://github.com/marciowsz/portaria-api",
+    demo: "https://portaria-api-a4qf.onrender.com/swagger-ui.html",
+    demoLabel: "Swagger online",
     badge: "novo · Java",
     destaque: true
   },
