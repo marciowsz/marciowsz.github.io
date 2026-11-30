@@ -156,7 +156,7 @@ window.PROJETOS = [
     metodo: "POST",
     rota: "/portaria-api",
     nome: "Portaria API: o back-end do leitor de placas",
-    resumo: "O outro lado do meu estágio: recebe o evento que o pipeline de visão emite e decide liberar, negar ou mandar para conferência. Evento idempotente, chave de API para a câmera e JWT para operadores, fila de conferência com trava otimista e auditoria de cada decisão. 39 testes rodando com H2 e PostgreSQL no CI.",
+    resumo: "O outro lado do meu estágio: recebe o evento que o pipeline de visão emite e decide liberar, negar ou mandar para conferência. Evento idempotente, chave de API para a câmera e JWT para operadores, fila de conferência com trava otimista e auditoria de cada decisão. 45 testes rodando com H2 e PostgreSQL no CI.",
     stack: ["Java 21", "Spring Boot 4", "Spring Security", "PostgreSQL", "Flyway", "JUnit 5", "Docker", "GitHub Actions"],
     repo: "https://github.com/marciowsz/portaria-api",
     badge: "novo · Java",
